@@ -5,7 +5,7 @@ import { useCartStore } from "../store/cartStore";
 
 export const Layout = () => {
   const { user, logout } = useAuthStore();
-  const lineCount = useCartStore((state) => state.lines.length);
+  const itemCount = useCartStore((state) => state.lines.reduce((sum, line) => sum + line.quantity, 0));
   const navigate = useNavigate();
 
   const signOut = () => {
@@ -20,7 +20,7 @@ export const Layout = () => {
         {user && (
           <nav>
             <NavLink to="/products">Products</NavLink>
-            <NavLink to="/cart">Cart <ShoppingCart size={16} /> {lineCount}</NavLink>
+            <NavLink to="/cart">Cart <ShoppingCart size={16} /> {itemCount}</NavLink>
             {user.role === "admin" && <NavLink to="/admin/report">Admin Report</NavLink>}
           </nav>
         )}

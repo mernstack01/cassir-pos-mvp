@@ -9,6 +9,7 @@ export const ProductSearch = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const add = useCartStore((state) => state.add);
+  const lines = useCartStore((state) => state.lines);
 
   const products = useQuery({
     queryKey: ["products", search, page],
@@ -33,16 +34,23 @@ export const ProductSearch = () => {
       {products.isError && <p className="error">{getApiError(products.error)}</p>}
 
       <div className="product-grid">
-        {products.data?.items.map((product) => (
-          <article className="product-card" key={product._id}>
-            <div>
-              <h2>{product.name}</h2>
-              <p>{formatMoney(product.salePrice)}</p>
-              <span className={product.stock > 0 ? "stock" : "stock empty"}>{product.stock} in stock</span>
-            </div>
-            <button disabled={product.stock < 1} onClick={() => add(product)}>Add</button>
-          </article>
-        ))}
+        {products.data?.items.map((product) => {
+          const quantityInCart = lines.find((line) => line.product._id === product._id)?.quantity ?? 0;
+
+          return (
+            <article className="product-card" key={product._id}>
+              <div>
+                <h2>{product.name}</h2>
+                <p>{formatMoney(product.salePrice)}</p>
+                <span className={product.stock > 0 ? "stock" : "stock empty"}>{product.stock} in stock</span>
+                {quantityInCart > 0 && <span className="cart-feedback">{quantityInCart} in cart</span>}
+              </div>
+              <button disabled={product.stock < 1 || quantityInCart >= product.stock} onClick={() => add(product)}>
+                {quantityInCart > 0 ? "Add one more" : "Add to cart"}
+              </button>
+            </article>
+          );
+        })}
       </div>
 
       {products.data && (

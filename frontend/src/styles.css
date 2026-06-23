@@ -157,8 +157,17 @@ label {
 }
 
 .stock {
+  display: block;
   color: #137333;
   font-size: 0.9rem;
+}
+
+.cart-feedback {
+  color: #175cd3;
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 0.35rem;
 }
 
 .stock.empty,

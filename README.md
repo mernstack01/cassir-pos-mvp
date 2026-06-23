@@ -128,6 +128,12 @@ Body:
 
 Duplicate `eventId` values for the same tenant are idempotent and cause zero side effects.
 
+### Development Payment Helper
+
+`POST /api/dev/pay-order/:orderId`
+
+Requires bearer token. This development-only helper simulates a payment provider by generating a valid webhook payload and HMAC signature, then processing it through the same webhook service used by `POST /api/webhooks/payment`.
+
 Example signature:
 
 ```bash
